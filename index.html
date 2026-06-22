@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyPilot AI</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+background:#1e293b;
+padding:30px;
+border-radius:20px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px;
+border-radius:10px;
+border:none;
+}
+
+button{
+background:#3b82f6;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2563eb;
+}
+
+#result{
+margin-top:20px;
+font-size:20px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>📚 StudyPilot AI</h1>
+
+<p>高中生AI讀書計畫產生器</p>
+
+<input id="exam" placeholder="考試名稱">
+
+<input id="days" type="number" placeholder="距離考試幾天">
+
+<input id="hours" type="number" placeholder="每天可讀幾小時">
+
+<br>
+
+<button onclick="generatePlan()">
+產生讀書計畫
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function generatePlan(){
+
+let exam=document.getElementById("exam").value;
+let days=document.getElementById("days").value;
+let hours=document.getElementById("hours").value;
+
+document.getElementById("result").innerHTML=
+`
+<h2>${exam}</h2>
+
+距離考試 ${days} 天
+
+<br><br>
+
+建議每日讀書：
+
+${hours*60} 分鐘
+
+<br><br>
+
+數學：40%
+
+<br>
+
+英文：30%
+
+<br>
+
+自然：20%
+
+<br>
+
+國文：10%
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
